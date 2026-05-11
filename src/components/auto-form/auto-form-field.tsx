@@ -24,26 +24,97 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-
 const SPAN_MAP = {
-  xs: ["col-span-1", "col-span-2", "col-span-3", "col-span-4", "col-span-5", "col-span-6", "col-span-7", "col-span-8", "col-span-9", "col-span-10", "col-span-11", "col-span-12"],
-  sm: ["sm:col-span-1", "sm:col-span-2", "sm:col-span-3", "sm:col-span-4", "sm:col-span-5", "sm:col-span-6", "sm:col-span-7", "sm:col-span-8", "sm:col-span-9", "sm:col-span-10", "sm:col-span-11", "sm:col-span-12"],
-  md: ["md:col-span-1", "md:col-span-2", "md:col-span-3", "md:col-span-4", "md:col-span-5", "md:col-span-6", "md:col-span-7", "md:col-span-8", "md:col-span-9", "md:col-span-10", "md:col-span-11", "md:col-span-12"],
-  lg: ["lg:col-span-1", "lg:col-span-2", "lg:col-span-3", "lg:col-span-4", "lg:col-span-5", "lg:col-span-6", "lg:col-span-7", "lg:col-span-8", "lg:col-span-9", "lg:col-span-10", "lg:col-span-11", "lg:col-span-12"],
-  xl: ["xl:col-span-1", "xl:col-span-2", "xl:col-span-3", "xl:col-span-4", "xl:col-span-5", "xl:col-span-6", "xl:col-span-7", "xl:col-span-8", "xl:col-span-9", "xl:col-span-10", "xl:col-span-11", "xl:col-span-12"],
+  xs: [
+    "col-span-1",
+    "col-span-2",
+    "col-span-3",
+    "col-span-4",
+    "col-span-5",
+    "col-span-6",
+    "col-span-7",
+    "col-span-8",
+    "col-span-9",
+    "col-span-10",
+    "col-span-11",
+    "col-span-12",
+  ],
+  sm: [
+    "sm:col-span-1",
+    "sm:col-span-2",
+    "sm:col-span-3",
+    "sm:col-span-4",
+    "sm:col-span-5",
+    "sm:col-span-6",
+    "sm:col-span-7",
+    "sm:col-span-8",
+    "sm:col-span-9",
+    "sm:col-span-10",
+    "sm:col-span-11",
+    "sm:col-span-12",
+  ],
+  md: [
+    "md:col-span-1",
+    "md:col-span-2",
+    "md:col-span-3",
+    "md:col-span-4",
+    "md:col-span-5",
+    "md:col-span-6",
+    "md:col-span-7",
+    "md:col-span-8",
+    "md:col-span-9",
+    "md:col-span-10",
+    "md:col-span-11",
+    "md:col-span-12",
+  ],
+  lg: [
+    "lg:col-span-1",
+    "lg:col-span-2",
+    "lg:col-span-3",
+    "lg:col-span-4",
+    "lg:col-span-5",
+    "lg:col-span-6",
+    "lg:col-span-7",
+    "lg:col-span-8",
+    "lg:col-span-9",
+    "lg:col-span-10",
+    "lg:col-span-11",
+    "lg:col-span-12",
+  ],
+  xl: [
+    "xl:col-span-1",
+    "xl:col-span-2",
+    "xl:col-span-3",
+    "xl:col-span-4",
+    "xl:col-span-5",
+    "xl:col-span-6",
+    "xl:col-span-7",
+    "xl:col-span-8",
+    "xl:col-span-9",
+    "xl:col-span-10",
+    "xl:col-span-11",
+    "xl:col-span-12",
+  ],
 };
 
-function getColSpanClass(colSpan?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", number>>) {
+function getColSpanClass(
+  colSpan?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", number>>,
+) {
   if (!colSpan) return "col-span-12";
   const classes = [];
-  if (colSpan.xs && colSpan.xs >= 1 && colSpan.xs <= 12) classes.push(SPAN_MAP.xs[colSpan.xs - 1]);
+  if (colSpan.xs && colSpan.xs >= 1 && colSpan.xs <= 12)
+    classes.push(SPAN_MAP.xs[colSpan.xs - 1]);
   else classes.push("col-span-12");
 
-  if (colSpan.sm && colSpan.sm >= 1 && colSpan.sm <= 12) classes.push(SPAN_MAP.sm[colSpan.sm - 1]);
-  if (colSpan.md && colSpan.md >= 1 && colSpan.md <= 12) classes.push(SPAN_MAP.md[colSpan.md - 1]);
-  if (colSpan.lg && colSpan.lg >= 1 && colSpan.lg <= 12) classes.push(SPAN_MAP.lg[colSpan.lg - 1]);
-  if (colSpan.xl && colSpan.xl >= 1 && colSpan.xl <= 12) classes.push(SPAN_MAP.xl[colSpan.xl - 1]);
-  
+  if (colSpan.sm && colSpan.sm >= 1 && colSpan.sm <= 12)
+    classes.push(SPAN_MAP.sm[colSpan.sm - 1]);
+  if (colSpan.md && colSpan.md >= 1 && colSpan.md <= 12)
+    classes.push(SPAN_MAP.md[colSpan.md - 1]);
+  if (colSpan.lg && colSpan.lg >= 1 && colSpan.lg <= 12)
+    classes.push(SPAN_MAP.lg[colSpan.lg - 1]);
+  if (colSpan.xl && colSpan.xl >= 1 && colSpan.xl <= 12)
+    classes.push(SPAN_MAP.xl[colSpan.xl - 1]);
+
   return classes.join(" ");
 }
 
@@ -76,7 +147,18 @@ export function AutoFormField({
 
         if (baseType === "boolean") {
           return (
-            <UiField orientation="horizontal" data-invalid={isInvalid} className={cn(getColSpanClass(colSpan))}>
+            <UiField
+              orientation="horizontal"
+              data-invalid={isInvalid}
+              className={cn(getColSpanClass(colSpan))}
+            >
+              <Switch
+                id={field.name}
+                name={field.name}
+                checked={!!field.state.value}
+                onCheckedChange={field.handleChange}
+                aria-invalid={isInvalid}
+              />
               <FieldContent>
                 <div className="flex flex-col gap-1">
                   <FieldLabel htmlFor={field.name}>{label || name}</FieldLabel>
@@ -86,13 +168,6 @@ export function AutoFormField({
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </div>
               </FieldContent>
-              <Switch
-                id={field.name}
-                name={field.name}
-                checked={!!field.state.value}
-                onCheckedChange={field.handleChange}
-                aria-invalid={isInvalid}
-              />
             </UiField>
           );
         }
@@ -112,7 +187,10 @@ export function AutoFormField({
           }
 
           return (
-            <UiField data-invalid={isInvalid} className={cn(getColSpanClass(colSpan))}>
+            <UiField
+              data-invalid={isInvalid}
+              className={cn(getColSpanClass(colSpan))}
+            >
               <FieldLabel htmlFor={field.name}>{label || name}</FieldLabel>
               {description && (
                 <FieldDescription>{description}</FieldDescription>
@@ -140,7 +218,10 @@ export function AutoFormField({
 
         if (baseType === "number") {
           return (
-            <UiField data-invalid={isInvalid} className={cn(getColSpanClass(colSpan))}>
+            <UiField
+              data-invalid={isInvalid}
+              className={cn(getColSpanClass(colSpan))}
+            >
               <FieldLabel htmlFor={field.name}>{label || name}</FieldLabel>
               {description && (
                 <FieldDescription>{description}</FieldDescription>
@@ -161,7 +242,10 @@ export function AutoFormField({
 
         // Default to string/input
         return (
-          <UiField data-invalid={isInvalid} className={cn(getColSpanClass(colSpan))}>
+          <UiField
+            data-invalid={isInvalid}
+            className={cn(getColSpanClass(colSpan))}
+          >
             <FieldLabel htmlFor={field.name}>{label || name}</FieldLabel>
             {description && <FieldDescription>{description}</FieldDescription>}
             <Input
