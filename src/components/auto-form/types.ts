@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
-import { type ZodObject, ZodTypeAny, type z } from "zod";
+import { type ZodTypeAny, type z } from "zod";
+import type { FormApi, FieldApi } from "@tanstack/react-form";
 import type {
   DateSelectorFilterType,
   DateSelectorI18nConfig,
   DateSelectorPeriodType,
 } from "@/components/reui/date-selector";
 import type { StepIndicators } from "@/components/reui/stepper";
+import { ZodBaseType } from "./utils";
 
 export type CustomFieldProps = {
   name: string;
@@ -124,9 +126,24 @@ export type DateFieldOptions = {
 // Because it's hard to strongly bind ZodTypeAny -> corresponding config type at the object level without complex type mapping,
 // we will merge all options into the FieldConfig.
 
+export type ZodShape = {
+  readonly [x: string]:
+    | z.ZodString
+    | z.ZodNumber
+    | z.ZodBoolean
+    | z.ZodEnum<any>
+    | z.ZodArray<any>
+    | z.ZodObject<any>
+    | z.ZodDate
+    | z.ZodDefault<any>
+    | z.ZodOptional<any>
+    | z.ZodNullable<any>;
+};
+
+export type ZodObject<T extends ZodShape> = z.ZodObject<T>;
+
 export type FieldConfig = BaseFieldConfig &
   Partial<
-    // Merge all specific options types here for the public API
     StringFieldOptions &
       NumberFieldOptions &
       BooleanFieldOptions &
@@ -136,32 +153,116 @@ export type FieldConfig = BaseFieldConfig &
       DateFieldOptions
   >;
 
+export type SpecificFieldConfig<T extends ZodTypeAny> = BaseFieldConfig &
+  (T extends z.ZodDate
+    ? DateFieldOptions
+    : T extends z.ZodString
+      ? StringFieldOptions
+      : T extends z.ZodNumber
+        ? NumberFieldOptions
+        : T extends z.ZodBoolean
+          ? BooleanFieldOptions
+          : T extends z.ZodEnum<any>
+            ? EnumFieldOptions
+            : T extends z.ZodArray<any>
+              ? ArrayFieldOptions
+              : T extends z.ZodObject<any>
+                ? ObjectFieldOptions
+                : {});
+
+export type FieldType<T extends ZodTypeAny> = T["_def"] extends { typeName: infer N } ? N : any;
+
+export type FieldConfigs<Shape extends ZodShape, T extends ZodObject<Shape>> = {
+  [K in keyof Shape]: BaseFieldConfig & {
+    option?: SpecificFieldConfig<Shape[K]>;
+  };
+};
+
 // ── Stepper Mode ──
-export type AutoFormStep<T extends ZodObject<any>> = {
+export type AutoFormStep<Shape extends ZodShape, T extends ZodObject<Shape>> = {
   title: string;
   description?: string;
-  fields: (keyof z.infer<T>)[];
+  fields: (keyof Shape)[];
   onStepComplete?: (values: Partial<z.infer<T>>) => boolean | Promise<boolean>;
 };
 
 // ── AutoForm Props ──
-export type AutoFormProps<T extends ZodObject<any>> = {
+export type AutoFormProps<
+  Shape extends ZodShape,
+  T extends ZodObject<Shape>,
+> = {
   schema: T;
   onSubmit: (values: z.infer<T>) => void | Promise<void>;
   defaultValues?: Partial<z.infer<T>>;
-  fieldConfig?: { [K in keyof z.infer<T>]?: FieldConfig };
+  fieldConfig?: FieldConfigs<Shape, T>;
   submitLabel?: string | ReactNode;
   submitClassName?: string;
   formClassName?: string;
   children?: ReactNode;
   hideSubmit?: boolean;
+  fieldUi?: FieldUiRegistry;
 
   // Stepper props
-  steps?: AutoFormStep<T>[];
+  steps?: AutoFormStep<Shape, T>[];
   stepperOrientation?: "horizontal" | "vertical";
   stepperClassName?: string;
   nextLabel?: string | ReactNode;
   prevLabel?: string | ReactNode;
   stepIndicators?: StepIndicators;
   onStepChange?: (step: number) => void;
+};
+
+//
+
+// ── Field UI Registry Types ──
+
+export type AutoFormFieldComponentProps<T extends ZodTypeAny = ZodTypeAny> = {
+  form: FormApi<any, any, any, any, any, any, any, any, any, any, any, any>; 
+  field: FieldApi<any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, any, z.infer<T>>; 
+  isInvalid: boolean;
+  name: string;
+  label: string;
+  description?: string;
+  colSpanClass: string;
+  schema: T;
+  config: SpecificFieldConfig<T>; 
+  allConfig: Record<string, Partial<FieldConfig>>;
+  fieldUi?: FieldUiRegistry; // Pour le passer récursivement
+};
+
+export type AutoFormFieldComponent<T extends ZodTypeAny> = React.ComponentType<AutoFormFieldComponentProps<T>>;
+
+export type FieldUiRegistry = {
+  string?: {
+    default: AutoFormFieldComponent<z.ZodString>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodString>>;
+  };
+  number?: {
+    default: AutoFormFieldComponent<z.ZodNumber>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodNumber>>;
+  };
+  boolean?: {
+    default: AutoFormFieldComponent<z.ZodBoolean>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodBoolean>>;
+  };
+  date?: {
+    default: AutoFormFieldComponent<z.ZodDate>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodDate>>;
+  };
+  enum?: {
+    default: AutoFormFieldComponent<z.ZodEnum<any>>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodEnum<any>>>;
+  };
+  object?: {
+    default: AutoFormFieldComponent<z.ZodObject<any>>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodObject<any>>>;
+  };
+  array?: {
+    default: AutoFormFieldComponent<z.ZodArray<any>>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodArray<any>>>;
+  };
+  unknown?: {
+    default: AutoFormFieldComponent<z.ZodTypeAny>;
+    variants?: Record<string, AutoFormFieldComponent<z.ZodTypeAny>>;
+  };
 };

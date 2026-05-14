@@ -57,33 +57,6 @@ export default function Page() {
               toast.success("Form submitted successfully!");
               console.log("Submitted values:", values);
             }}
-            // steps={[
-            //   {
-            //     title: "Identity",
-            //     description: "Basic info",
-            //     fields: ["firstName", "lastName", "email", "phone"],
-            //     // Advanced validation on Next click
-            //     onStepComplete: (values) => {
-            //       return (
-            //         !!values.firstName && !!values.lastName && !!values.email
-            //       );
-            //     },
-            //   },
-            //   {
-            //     title: "Details",
-            //     description: "Account settings",
-            //     fields: ["birthDate", "age", "role", "notifications"],
-            //   },
-            //   {
-            //     title: "Extras",
-            //     description: "Additional data",
-            //     fields: ["bio", "socials", "preferences"],
-            //   },
-            // ]}
-            // stepperOrientation="horizontal"
-            // stepIndicators={{
-            //   completed: <CheckIcon className="w-4 h-4" />,
-            // }}
             defaultValues={{
               notifications: true,
               preferences: { theme: "system", marketing: false },
@@ -91,20 +64,31 @@ export default function Page() {
             fieldConfig={{
               firstName: { colSpan: { xs: 12, md: 6 } },
               lastName: { colSpan: { xs: 12, md: 6 } },
-              email: { inputType: "email", colSpan: { xs: 12 } },
+              email: {
+                colSpan: { xs: 12 },
+                option: {
+                  inputType: "email",
+                },
+              },
               phone: {
-                inputType: "tel",
-                defaultCountry: "MG",
                 description: "Enter your phone number with country code",
+                option: {
+                  inputType: "tel",
+                  defaultCountry: "MG",
+                },
               },
               birthDate: {
-                allowRange: false,
-                placeholder: "Pick your birth date",
                 colSpan: { xs: 12, md: 6 },
+                option: {
+                  allowRange: false,
+                  placeholder: "Pick your birth date",
+                },
               },
               age: {
-                step: 1,
                 colSpan: { xs: 12, md: 6 },
+                option: {
+                  variant: "switch",
+                },
               },
               role: {
                 description: "Select your role in the system",
@@ -113,20 +97,26 @@ export default function Page() {
                 description: "Receive email updates",
               },
               bio: {
-                multiline: true,
-                rows: 4,
                 description: "Tell us about yourself",
+                option: {
+                  multiline: true,
+                  rows: 4,
+                },
               },
               socials: {
-                itemLabel: (i: number) => `Social Link ${i + 1}`,
-                addLabel: "Add Social Link",
-                // collapsible: true, // Wrap each item in collapsible
+                option: {
+                  addLabel: "Add Social Link",
+                  itemLabel: (i: number) => `Social Link ${i + 1}`,
+                  collapsible: true, // Wrap each item in collapsible
+                },
               },
-              // preferences: {
-              //   collapsible: true,
-              //   defaultOpen: false,
-              //   description: "Your UI preferences",
-              // },
+              preferences: {
+                description: "Your UI preferences",
+                option: {
+                  collapsible: true,
+                  defaultOpen: false,
+                },
+              },
             }}
           />
         </div>

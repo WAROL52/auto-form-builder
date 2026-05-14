@@ -34,7 +34,7 @@ export function AutoFormStepper<T extends z.ZodObject<any>>({
   prevLabel = "Previous",
   stepIndicators,
   onStepChange,
-}: AutoFormProps<T>) {
+}: AutoFormProps<any, T>) {
   const [activeStep, setActiveStep] = useState(1);
 
   const form = useForm({

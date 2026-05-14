@@ -6,10 +6,12 @@ import { FieldGroup } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import { AutoFormField } from "./auto-form-field";
 import { AutoFormStepper } from "./auto-form-stepper";
-import type { AutoFormProps } from "./types";
+import type { AutoFormProps, ZodShape } from "./types";
 import { unwrapZodType } from "./utils";
 
-export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
+export function AutoForm<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
+  props: AutoFormProps<Shape, T>,
+) {
   const { steps } = props;
 
   // Use stepper mode if steps are provided
@@ -20,7 +22,9 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
   return <AutoFormFlat {...props} />;
 }
 
-function AutoFormFlat<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
+function AutoFormFlat<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
+  props: AutoFormProps<Shape, T>,
+) {
   const {
     schema,
     onSubmit,
@@ -70,6 +74,7 @@ function AutoFormFlat<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
             schema={fieldSchema}
             config={(fieldConfig as any)[name] || {}}
             allConfig={fieldConfig}
+            fieldUi={props.fieldUi}
           />
         ))}
       </FieldGroup>
