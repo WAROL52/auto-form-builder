@@ -1,5 +1,5 @@
-import React from "react";
 import type { z } from "zod";
+import { PhoneInput } from "@/components/reui/phone-input";
 import {
   FieldDescription,
   FieldError,
@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { PhoneInput } from "@/components/reui/phone-input";
 import { cn } from "@/lib/utils";
 import type { AutoFormFieldComponent } from "../types";
 import { getZodStringMeta } from "../utils";

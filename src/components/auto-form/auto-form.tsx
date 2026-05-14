@@ -1,12 +1,11 @@
 import { useForm } from "@tanstack/react-form";
-import * as React from "react";
 import type * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import { AutoFormField } from "./auto-form-field";
 import { AutoFormStepper } from "./auto-form-stepper";
-import type { AutoFormProps, ZodShape, InferObjectShape } from "./types";
+import type { AutoFormProps, InferObjectShape, ZodShape } from "./types";
 import { unwrapZodType } from "./utils";
 
 export function AutoForm<Shape extends ZodShape, T extends z.ZodObject<Shape>>(

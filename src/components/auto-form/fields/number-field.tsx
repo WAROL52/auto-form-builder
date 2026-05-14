@@ -1,11 +1,4 @@
-import React from "react";
 import type { z } from "zod";
-import {
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  Field as UiField,
-} from "@/components/ui/field";
 import {
   NumberField,
   NumberFieldDecrement,
@@ -14,6 +7,11 @@ import {
   NumberFieldInput,
   NumberFieldScrubArea,
 } from "@/components/reui/number-field";
+import {
+  FieldDescription,
+  FieldError,
+  Field as UiField,
+} from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import type { AutoFormFieldComponent } from "../types";
 import { getZodNumberMeta } from "../utils";

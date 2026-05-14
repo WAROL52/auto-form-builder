@@ -8,21 +8,15 @@
 import type { ReactNode } from "react";
 import type { ZodTypeAny, z } from "zod";
 import type {
-  DateSelectorFilterType,
-  DateSelectorI18nConfig,
-  DateSelectorPeriodType,
-} from "@/components/reui/date-selector";
-import type { StepIndicators } from "@/components/reui/stepper";
-import type {
+  ArrayFieldConfig,
   BaseFieldConfig,
-  StringFieldConfig,
-  NumberFieldConfig,
   BooleanFieldConfig,
   DateFieldConfig,
   EnumFieldConfig,
-  ArrayFieldConfig,
-  ObjectFieldConfig,
   FieldConfigForType,
+  NumberFieldConfig,
+  ObjectFieldConfig,
+  StringFieldConfig,
   ZodShape,
 } from "./types-v2";
 
@@ -31,31 +25,31 @@ import type {
 // ──────────────────────────────────────────────────────────────
 
 // Re-export all v2 types
-export {
-  type AutoFormProps,
-  type InferSchemaType,
-  type ExtractZodShape,
-  type InferObjectShape,
-  type FormContextValue,
-  type FieldMetadata,
-  type AutoFormFieldComponentProps,
-  type AutoFormFieldComponent,
-  type FieldUiRegistry,
-  type FieldUiRegistryEntry,
-  type ZodObjectTyped,
-  type FieldConfigsForShape,
-  type AutoFormStep,
-  type CustomFieldRenderProps,
-  type BaseFieldConfig,
-  type StringFieldConfig,
-  type NumberFieldConfig,
-  type BooleanFieldConfig,
-  type DateFieldConfig,
-  type EnumFieldConfig,
-  type ArrayFieldConfig,
-  type ObjectFieldConfig,
-  type FieldConfigForType,
-  type ZodShape,
+export type {
+  ArrayFieldConfig,
+  AutoFormFieldComponent,
+  AutoFormFieldComponentProps,
+  AutoFormProps,
+  AutoFormStep,
+  BaseFieldConfig,
+  BooleanFieldConfig,
+  CustomFieldRenderProps,
+  DateFieldConfig,
+  EnumFieldConfig,
+  ExtractZodShape,
+  FieldConfigForType,
+  FieldConfigsForShape,
+  FieldMetadata,
+  FieldUiRegistry,
+  FieldUiRegistryEntry,
+  FormContextValue,
+  InferObjectShape,
+  InferSchemaType,
+  NumberFieldConfig,
+  ObjectFieldConfig,
+  StringFieldConfig,
+  ZodObjectTyped,
+  ZodShape,
 } from "./types-v2";
 
 // ──────────────────────────────────────────────────────────────
@@ -63,27 +57,27 @@ export {
 // ──────────────────────────────────────────────────────────────
 
 export type {
-  FieldComponentFor,
-  RegistryKeyFor,
-  FieldKeys,
-  ValidFieldKey,
-  FieldSchemaMap,
-  ConfigTypeFor,
-  FormValuesFromShape,
-  PartialFormValuesFromShape,
-  SchemaTypeForField,
-  ConfigTypeForField,
-  ValueTypeForField,
-  RegistryEntryFor,
-  VariantsFor,
-  ValidVariant,
-  IsOptionalSchema,
-  IsNullableSchema,
-  IsDefaultSchema,
-  BuildConfigRecord,
-  ValidationResult,
   AnyFieldConfig,
   AnyFieldValue,
+  BuildConfigRecord,
+  ConfigTypeFor,
+  ConfigTypeForField,
+  FieldComponentFor,
+  FieldKeys,
+  FieldSchemaMap,
+  FormValuesFromShape,
+  IsDefaultSchema,
+  IsNullableSchema,
+  IsOptionalSchema,
+  PartialFormValuesFromShape,
+  RegistryEntryFor,
+  RegistryKeyFor,
+  SchemaTypeForField,
+  ValidationResult,
+  ValidFieldKey,
+  ValidVariant,
+  ValueTypeForField,
+  VariantsFor,
 } from "./types-utils";
 
 // ──────────────────────────────────────────────────────────────
@@ -136,7 +130,7 @@ export type ZodObject<T extends ZodShape> = z.ZodObject<T>;
 /**  Backward compat: FieldConfigs - maps field names to configs */
 export type FieldConfigs<
   Shape extends ZodShape,
-  T extends z.ZodObject<Shape>,
+  _T extends z.ZodObject<Shape>,
 > = {
   [K in keyof Shape]: any;
 };

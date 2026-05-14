@@ -1,9 +1,7 @@
-import React from "react";
 import type { z } from "zod";
-import { cn } from "@/lib/utils";
-import type { AutoFormProps, FieldConfig, FieldUiRegistry } from "./types";
-import { getBaseType } from "./utils";
 import { defaultFieldUiRegistry } from "./default-fields";
+import type { FieldConfig, FieldUiRegistry } from "./types";
+import { getBaseType } from "./utils";
 
 function getColSpanClass(colSpan?: any) {
   if (!colSpan) return "col-span-12";
@@ -55,7 +53,7 @@ export function AutoFormField({
         children={(field: any) => {
           const isInvalid =
             field.state.meta.isTouched && !field.state.meta.isValid;
-          return config.render!({
+          return config.render?.({
             name: field.name,
             label,
             description,

@@ -1,14 +1,15 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import {
+  Field,
   FieldContent,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-  Field,
 } from "@/components/ui/field";
-import { ComponentProps } from "react";
+
 const FieldComponents = {
   FieldContent,
   FieldDescription,

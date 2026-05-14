@@ -1,7 +1,6 @@
-import React from "react";
-import type { z } from "zod";
 import { Field } from "@tanstack/react-form";
 import { PlusIcon, Trash2Icon } from "lucide-react";
+import type { z } from "zod";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -9,14 +8,14 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import {
-  FieldLabel,
   FieldDescription,
   FieldError,
+  FieldLabel,
 } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
+import { AutoFormField } from "../auto-form-field";
 import type { AutoFormFieldComponent } from "../types";
 import { getZodArrayMeta } from "../utils";
-import { AutoFormField } from "../auto-form-field";
 
 export const ArrayField: AutoFormFieldComponent<z.ZodArray<any>> = ({
   form,

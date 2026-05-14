@@ -10,19 +10,19 @@
 
 import type { ZodTypeAny, z } from "zod";
 import type {
-  FieldConfigForType,
-  StringFieldConfig,
-  NumberFieldConfig,
+  ArrayFieldConfig,
+  AutoFormFieldComponent,
+  BaseFieldConfig,
   BooleanFieldConfig,
   DateFieldConfig,
   EnumFieldConfig,
-  ArrayFieldConfig,
-  ObjectFieldConfig,
-  BaseFieldConfig,
-  InferSchemaType,
-  ZodShape,
+  FieldConfigForType,
   FieldUiRegistry,
-  AutoFormFieldComponent,
+  InferSchemaType,
+  NumberFieldConfig,
+  ObjectFieldConfig,
+  StringFieldConfig,
+  ZodShape,
 } from "./types-v2";
 
 // ──────────────────────────────────────────────────────────────

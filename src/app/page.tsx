@@ -1,6 +1,5 @@
 "use client";
 
-import { CheckIcon } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { AutoForm } from "@/components/auto-form";

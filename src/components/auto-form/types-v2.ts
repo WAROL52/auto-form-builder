@@ -8,13 +8,8 @@
  * - Full type inference from Zod schemas
  */
 
+import type { FieldApi, FormApi } from "@tanstack/react-form";
 import type { ReactNode } from "react";
-import type {
-  FormApi,
-  FieldApi,
-  FormState,
-  FieldOptions,
-} from "@tanstack/react-form";
 import type { ZodTypeAny, z } from "zod";
 import type { StepIndicators } from "@/components/reui/stepper";
 
@@ -131,7 +126,7 @@ export type EnumFieldConfig<Values = any> = BaseFieldConfig & {
 };
 
 /** Array field configuration */
-export type ArrayFieldConfig<ItemSchema = any> = BaseFieldConfig & {
+export type ArrayFieldConfig<_ItemSchema = any> = BaseFieldConfig & {
   addLabel?: string;
   removeLabel?: string;
   minItems?: number;
@@ -142,7 +137,7 @@ export type ArrayFieldConfig<ItemSchema = any> = BaseFieldConfig & {
 };
 
 /** Object field configuration */
-export type ObjectFieldConfig<Shape = any> = BaseFieldConfig & {
+export type ObjectFieldConfig<_Shape = any> = BaseFieldConfig & {
   collapsible?: boolean;
   defaultOpen?: boolean;
   triggerClassName?: string;

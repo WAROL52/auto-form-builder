@@ -1,6 +1,4 @@
-import React from "react";
 import type { z } from "zod";
-import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   FieldContent,
@@ -9,6 +7,7 @@ import {
   FieldLabel,
   Field as UiField,
 } from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import type { AutoFormFieldComponent } from "../types";
 

@@ -1,4 +1,3 @@
-import React from "react";
 import type { z } from "zod";
 import {
   Collapsible,
@@ -6,9 +5,9 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
+import { AutoFormField } from "../auto-form-field";
 import type { AutoFormFieldComponent } from "../types";
 import { unwrapZodType } from "../utils";
-import { AutoFormField } from "../auto-form-field";
 
 export const ObjectField: AutoFormFieldComponent<z.ZodObject<any>> = ({
   form,
