@@ -6,7 +6,7 @@ import { FieldGroup } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import { AutoFormField } from "./auto-form-field";
 import { AutoFormStepper } from "./auto-form-stepper";
-import type { AutoFormProps, ZodShape } from "./types";
+import type { AutoFormProps, ZodShape, InferObjectShape } from "./types";
 import { unwrapZodType } from "./utils";
 
 export function AutoForm<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
@@ -44,7 +44,7 @@ function AutoFormFlat<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
       onChange: schema as any,
     },
     onSubmit: async ({ value }) => {
-      await onSubmit(value as z.infer<T>);
+      await onSubmit(value as InferObjectShape<Shape>);
     },
   });
 

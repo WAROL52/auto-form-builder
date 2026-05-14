@@ -37,9 +37,7 @@ export const ArrayField: AutoFormFieldComponent<z.ZodArray<any>> = ({
       <div className="mb-2 flex items-center justify-between">
         <div>
           <FieldLabel>{label}</FieldLabel>
-          {description && (
-            <FieldDescription>{description}</FieldDescription>
-          )}
+          {description && <FieldDescription>{description}</FieldDescription>}
         </div>
       </div>
       <Field
@@ -57,7 +55,7 @@ export const ArrayField: AutoFormFieldComponent<z.ZodArray<any>> = ({
                 const itemLabel = config.itemLabel
                   ? config.itemLabel(i)
                   : `Item ${i + 1}`;
-                const childConfig = {
+                const childConfig: any = {
                   ...allConfig[name],
                   label: itemLabel,
                 };
@@ -88,19 +86,15 @@ export const ArrayField: AutoFormFieldComponent<z.ZodArray<any>> = ({
 
                 return (
                   <div
-                    key={i}
+                    key={String(i)}
                     className="border p-4 rounded-md relative bg-background/50"
                   >
                     {isCollapsible ? (
-                      <Collapsible
-                        defaultOpen={config.defaultOpen !== false}
-                      >
+                      <Collapsible defaultOpen={config.defaultOpen !== false}>
                         <CollapsibleTrigger className="font-medium text-sm flex items-center mb-2">
                           {itemLabel}
                         </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          {itemContent}
-                        </CollapsibleContent>
+                        <CollapsibleContent>{itemContent}</CollapsibleContent>
                       </Collapsible>
                     ) : (
                       itemContent

@@ -32,7 +32,6 @@ export const StringField: AutoFormFieldComponent<z.ZodString> = ({
         className={cn(colSpanClass, config.className)}
       >
         <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-        {description && <FieldDescription>{description}</FieldDescription>}
         <Textarea
           id={field.name}
           name={field.name}
@@ -43,6 +42,7 @@ export const StringField: AutoFormFieldComponent<z.ZodString> = ({
           rows={strConfig.rows}
           aria-invalid={isInvalid}
         />
+        {description && <FieldDescription>{description}</FieldDescription>}
         {isInvalid && <FieldError errors={field.state.meta.errors} />}
       </UiField>
     );
@@ -55,7 +55,6 @@ export const StringField: AutoFormFieldComponent<z.ZodString> = ({
         className={cn(colSpanClass, config.className)}
       >
         <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-        {description && <FieldDescription>{description}</FieldDescription>}
         <PhoneInput
           placeholder={config.placeholder}
           defaultCountry={strConfig.defaultCountry}
@@ -64,6 +63,7 @@ export const StringField: AutoFormFieldComponent<z.ZodString> = ({
           disabled={config.hidden}
           aria-invalid={isInvalid}
         />
+        {description && <FieldDescription>{description}</FieldDescription>}
         {isInvalid && <FieldError errors={field.state.meta.errors} />}
       </UiField>
     );
@@ -75,7 +75,6 @@ export const StringField: AutoFormFieldComponent<z.ZodString> = ({
       className={cn(colSpanClass, config.className)}
     >
       <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-      {description && <FieldDescription>{description}</FieldDescription>}
       <Input
         id={field.name}
         name={field.name}
@@ -87,6 +86,7 @@ export const StringField: AutoFormFieldComponent<z.ZodString> = ({
         maxLength={meta.maxLength}
         aria-invalid={isInvalid}
       />
+      {description && <FieldDescription>{description}</FieldDescription>}
       {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </UiField>
   );

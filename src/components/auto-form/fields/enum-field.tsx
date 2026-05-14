@@ -30,7 +30,7 @@ export const EnumField: AutoFormFieldComponent<z.ZodEnum<any>> = ({
   const unwrapped: any = unwrapZodType(schema);
   let options: string[] = [];
   const typeName = unwrapped.type || unwrapped._def?.typeName;
-  
+
   if (typeName === "enum" || typeName === "ZodEnum") {
     options = unwrapped.options || unwrapped._def?.values || [];
   } else if (typeName === "nativeEnum" || typeName === "ZodNativeEnum") {
@@ -45,7 +45,6 @@ export const EnumField: AutoFormFieldComponent<z.ZodEnum<any>> = ({
         className={cn(colSpanClass, config.className)}
       >
         <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-        {description && <FieldDescription>{description}</FieldDescription>}
         <RadioGroup
           name={field.name}
           value={field.state.value}
@@ -54,10 +53,7 @@ export const EnumField: AutoFormFieldComponent<z.ZodEnum<any>> = ({
         >
           {options.map((option) => (
             <div className="flex items-center space-x-2" key={option}>
-              <RadioGroupItem
-                value={option}
-                id={`${field.name}-${option}`}
-              />
+              <RadioGroupItem value={option} id={`${field.name}-${option}`} />
               <FieldLabel
                 htmlFor={`${field.name}-${option}`}
                 className="font-normal cursor-pointer p-0"
@@ -67,6 +63,7 @@ export const EnumField: AutoFormFieldComponent<z.ZodEnum<any>> = ({
             </div>
           ))}
         </RadioGroup>
+        {description && <FieldDescription>{description}</FieldDescription>}
         {isInvalid && <FieldError errors={field.state.meta.errors} />}
       </UiField>
     );
@@ -78,16 +75,13 @@ export const EnumField: AutoFormFieldComponent<z.ZodEnum<any>> = ({
       className={cn(colSpanClass, config.className)}
     >
       <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-      {description && <FieldDescription>{description}</FieldDescription>}
       <Select
         name={field.name}
         value={field.state.value}
         onValueChange={field.handleChange}
       >
         <SelectTrigger id={field.name} aria-invalid={isInvalid}>
-          <SelectValue
-            placeholder={config.placeholder || "Select an option"}
-          />
+          <SelectValue placeholder={config.placeholder || "Select an option"} />
         </SelectTrigger>
         <SelectContent>
           {options.map((option) => (
@@ -97,6 +91,7 @@ export const EnumField: AutoFormFieldComponent<z.ZodEnum<any>> = ({
           ))}
         </SelectContent>
       </Select>
+      {description && <FieldDescription>{description}</FieldDescription>}
       {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </UiField>
   );

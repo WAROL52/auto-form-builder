@@ -33,8 +33,7 @@ export const NumberInputUi: AutoFormFieldComponent<z.ZodNumber> = ({
       data-invalid={isInvalid}
       className={cn(colSpanClass, config.className)}
     >
-      <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-      {description && <FieldDescription>{description}</FieldDescription>}
+      {/* <FieldLabel htmlFor={field.name}>{label}</FieldLabel> */}
       <NumberField
         id={field.name}
         name={field.name}
@@ -45,13 +44,17 @@ export const NumberInputUi: AutoFormFieldComponent<z.ZodNumber> = ({
         step={config.step ?? meta.step}
         allowWheelScrub
       >
-        <NumberFieldScrubArea label={label} />
+        <NumberFieldScrubArea label={label || ""} />
         <NumberFieldGroup>
-          <NumberFieldDecrement />
-          <NumberFieldInput placeholder={config.placeholder} />
+          <NumberFieldInput
+            placeholder={config.placeholder}
+            className="text-left"
+          />
+          <NumberFieldDecrement className="rounded-none!" />
           <NumberFieldIncrement />
         </NumberFieldGroup>
       </NumberField>
+      {description && <FieldDescription>{description}</FieldDescription>}
       {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </UiField>
   );
