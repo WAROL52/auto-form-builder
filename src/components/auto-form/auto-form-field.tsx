@@ -2,9 +2,7 @@ import React from "react";
 import type { z } from "zod";
 import { cn } from "@/lib/utils";
 import type { AutoFormProps, FieldConfig, FieldUiRegistry } from "./types";
-import {
-  getBaseType,
-} from "./utils";
+import { getBaseType } from "./utils";
 import { defaultFieldUiRegistry } from "./default-fields";
 
 function getColSpanClass(colSpan?: any) {
@@ -83,12 +81,15 @@ export function AutoFormField({
     }
 
     // Resolve component: variant override > default
-    const Component = (config.variant && typeEntry.variants?.[config.variant]) 
-      ? typeEntry.variants[config.variant] 
-      : typeEntry.default;
+    const Component =
+      config.variant && typeEntry.variants?.[config.variant]
+        ? typeEntry.variants[config.variant]
+        : typeEntry.default;
 
     if (!Component) {
-      console.warn(`No component resolved for ${baseType} (variant: ${config.variant})`);
+      console.warn(
+        `No component resolved for ${baseType} (variant: ${config.variant})`,
+      );
       return null;
     }
 

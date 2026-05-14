@@ -21,7 +21,7 @@
       "suspicious": {
         "noUnknownAtRules": "off"
       },
-	  "correctness": {
+      "correctness": {
         "noChildrenProp": "off"
       }
     },

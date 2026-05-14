@@ -43,11 +43,11 @@ export const DateField: AutoFormFieldComponent<z.ZodDate> = ({
           onChange={(v) => {
             const newDate = v?.startDate;
             const currDate = field.state.value;
-            
+
             if (newDate?.getTime() === currDate?.getTime()) {
               return;
             }
-            
+
             if (newDate) {
               field.handleChange(newDate);
             } else if (currDate !== undefined) {
@@ -62,12 +62,10 @@ export const DateField: AutoFormFieldComponent<z.ZodDate> = ({
           defaultFilterType={config.defaultFilterType}
           presetMode={config.presetMode}
           minYear={
-            config.minYear ??
-            (meta.min ? meta.min.getFullYear() : undefined)
+            config.minYear ?? (meta.min ? meta.min.getFullYear() : undefined)
           }
           maxYear={
-            config.maxYear ??
-            (meta.max ? meta.max.getFullYear() : undefined)
+            config.maxYear ?? (meta.max ? meta.max.getFullYear() : undefined)
           }
           baseYear={config.baseYear}
           yearRange={config.yearRange}
