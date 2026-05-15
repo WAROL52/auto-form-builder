@@ -1,0 +1,43 @@
+[04:34:56.701] [INFO] storybook v10.4.0
+[04:34:59.075] [DEBUG] Getting package.json info for /home/warol52/52/auto-form.worktrees/agents-storybook-testing-integration-plan/package.json...
+[04:34:59.079] [WARN] You are currently using Storybook 10.4.0 but you have packages which are incompatible with it:
+
+- @storybook/addon-essentials@8.6.14 which depends on 8.6.14
+ Repo: https://github.com/storybookjs/storybook/tree/next/code/addons/essentials
+- @storybook/addon-styling@1.3.7 which depends on ^7.0.12
+
+Please consider updating your packages or contacting the maintainers for compatibility details.
+
+For more details on compatibility guidance, see:
+https://github.com/storybookjs/storybook/issues/32836
+[04:34:59.224] [ERROR] [38;2;241;97;97mSB_CORE-SERVER_0002 (CriticalPresetLoadError): Storybook failed to load the following preset: @storybook/react-webpack5/preset.
+
+Please check whether your setup is correct, the Storybook dependencies (and their peer dependencies) are installed correctly and there are no package version clashes.
+
+If you believe this is a bug, please open an issue on Github.
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@storybook/react-webpack5' imported from ./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/_node-chunks/chunk-EGC27Z5J.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:266:9)
+    at packageResolve (node:internal/modules/esm/resolve:767:81)
+    at moduleResolve (node:internal/modules/esm/resolve:853:18)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)
+    at handleMessage (node:internal/modules/esm/worker:199:24)
+    at checkForMessages (node:internal/modules/esm/worker:141:28)
+    at process.<anonymous> (node:internal/modules/esm/worker:160:5)
+    at process.emit (node:events:519:28)
+
+More info: 
+[39m
+    at loadPreset (file://./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/_node-chunks/chunk-WKCYHYMS.js:9157:13)
+    at async Promise.all (index 0)
+    at async loadPresets (file://./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/_node-chunks/chunk-WKCYHYMS.js:9166:73)
+    at async getPresets (file://./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/_node-chunks/chunk-WKCYHYMS.js:9197:23)
+    at async buildDevStandalone (file://./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/core-server/index.js:19412:52)
+    at async withTelemetry (file://./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/_node-chunks/chunk-OQIYQ5CW.js:655:12)
+    at async dev (file://./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/bin/core.js:2736:3)
+    at async _Command.<anonymous> (file://./node_modules/.pnpm/storybook@10.4.0_@emnapi+core@1.9.2_@emnapi+runtime@1.10.0_@testing-library+dom@10.4.1__91682c2a0184ae0b49d97c6fc3024fcc/node_modules/storybook/dist/bin/core.js:2806:92)
+[04:34:59.242] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[04:34:59.436] [INFO] Storybook collects completely anonymous usage telemetry. We use it to shape Storybook's roadmap and prioritize features. You can learn more, including how to opt out, at https://storybook.js.org/telemetry
