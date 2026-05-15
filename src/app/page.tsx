@@ -2,7 +2,7 @@
 
 import { toast } from "sonner";
 import { z } from "zod";
-import { AutoForm } from "@/components/auto-form";
+import { AutoForm, AutoFormStepper } from "@/components/auto-form";
 
 // The full schema demonstrating various Zod types
 const formSchema = z.object({

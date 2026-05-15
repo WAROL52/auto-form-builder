@@ -361,8 +361,8 @@ export type AutoFormProps<
   T extends ZodObjectTyped<Shape> = ZodObjectTyped<Shape>,
 > = {
   schema: T;
-  onSubmit: (values: InferObjectShape<Shape>) => void | Promise<void>;
-  defaultValues?: Partial<InferObjectShape<Shape>>;
+  onSubmit: (values: z.infer<T>) => void | Promise<void>;
+  defaultValues?: Partial<z.infer<T>>;
   fieldConfig?: FieldConfigsForShape<Shape>;
   submitLabel?: string | ReactNode;
   submitClassName?: string;
@@ -370,7 +370,17 @@ export type AutoFormProps<
   children?: ReactNode;
   hideSubmit?: boolean;
   fieldUi?: FieldUiRegistry;
-  steps?: AutoFormStep<Shape>[];
+};
+
+/**
+ * AutoForm component props - fully typed
+ * Accepts two generics: Shape (the object shape) and T (the ZodObject type)
+ */
+export type AutoFormStepperProps<
+  Shape extends ZodShape = ZodShape,
+  T extends ZodObjectTyped<Shape> = ZodObjectTyped<Shape>,
+> = AutoFormProps<Shape, T> & {
+  steps: AutoFormStep<Shape>[];
   stepperOrientation?: "horizontal" | "vertical";
   stepperClassName?: string;
   nextLabel?: string | ReactNode;

@@ -5,21 +5,21 @@ import { FieldGroup } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import { AutoFormField } from "./auto-form-field";
 import { AutoFormStepper } from "./auto-form-stepper";
-import type { AutoFormProps, InferObjectShape, ZodShape } from "./types";
+import type {
+  AutoFormProps,
+  FieldConfig,
+  InferObjectShape,
+  ZodShape,
+} from "./types";
 import { unwrapZodType } from "./utils";
 
 export function AutoForm<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
   props: AutoFormProps<Shape, T>,
 ) {
-  const { steps } = props;
-
-  // Use stepper mode if steps are provided
-  if (steps && steps.length > 0) {
-    return <AutoFormStepper {...props} />;
-  }
-
   return <AutoFormFlat {...props} />;
 }
+
+AutoForm.Stepper = AutoFormStepper;
 
 function AutoFormFlat<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
   props: AutoFormProps<Shape, T>,
@@ -33,7 +33,7 @@ function AutoFormFlat<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
     formClassName,
     children,
     hideSubmit,
-    fieldConfig = {},
+    fieldConfig,
   } = props;
 
   // Classic flat mode
@@ -43,7 +43,7 @@ function AutoFormFlat<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
       onChange: schema as any,
     },
     onSubmit: async ({ value }) => {
-      await onSubmit(value as InferObjectShape<Shape>);
+      await onSubmit(value as z.infer<T>);
     },
   });
 
@@ -65,17 +65,20 @@ function AutoFormFlat<Shape extends ZodShape, T extends z.ZodObject<Shape>>(
       className={cn("space-y-6", formClassName)}
     >
       <FieldGroup className="grid grid-cols-12 gap-6 items-start">
-        {fields.map(([name, fieldSchema]) => (
-          <AutoFormField
-            key={name}
-            form={form}
-            name={name}
-            schema={fieldSchema}
-            config={(fieldConfig as any)[name] || {}}
-            allConfig={fieldConfig}
-            fieldUi={props.fieldUi}
-          />
-        ))}
+        {fields.map(([name, fieldSchema]) => {
+          const config = fieldConfig?.[name] as FieldConfig | undefined;
+          return (
+            <AutoFormField
+              key={name}
+              form={form}
+              name={name}
+              schema={fieldSchema}
+              config={config}
+              allConfig={fieldConfig}
+              fieldUi={props.fieldUi}
+            />
+          );
+        })}
       </FieldGroup>
 
       {children}

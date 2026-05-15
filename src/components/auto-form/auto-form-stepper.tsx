@@ -1,6 +1,6 @@
-import { useForm } from "@tanstack/react-form";
+import { RejectPromiseValidator, useForm } from "@tanstack/react-form";
 import { useState } from "react";
-import type { z } from "zod";
+import type { z, ZodObject } from "zod";
 import {
   Stepper,
   StepperContent,
@@ -16,16 +16,20 @@ import {
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { AutoFormField } from "./auto-form-field";
-import type { AutoFormProps } from "./types";
+import type { FieldConfig, ZodShape } from "./types";
 import { unwrapZodType } from "./utils";
+import { AutoFormStepperProps } from "./types-v2";
 
-export function AutoFormStepper<T extends z.ZodObject<any>>({
+export function AutoFormStepper<
+  Shape extends ZodShape,
+  T extends z.ZodObject<Shape>,
+>({
   schema,
   onSubmit,
   defaultValues,
   submitLabel = "Submit",
   submitClassName,
-  fieldConfig = {},
+  fieldConfig,
   hideSubmit,
   steps = [],
   stepperOrientation = "horizontal",
@@ -34,13 +38,13 @@ export function AutoFormStepper<T extends z.ZodObject<any>>({
   prevLabel = "Previous",
   stepIndicators,
   onStepChange,
-}: AutoFormProps<any, T>) {
+}: AutoFormStepperProps<Shape, T>) {
   const [activeStep, setActiveStep] = useState(1);
 
   const form = useForm({
-    defaultValues: defaultValues as any,
+    defaultValues: defaultValues,
     validators: {
-      onChange: schema as any,
+      onChange: schema as RejectPromiseValidator<any>,
     },
     onSubmit: async ({ value }) => {
       await onSubmit(value as z.infer<T>);
@@ -146,13 +150,16 @@ export function AutoFormStepper<T extends z.ZodObject<any>>({
                     {step.fields.map((fieldName) => {
                       const fieldSchema = shape[fieldName as string];
                       if (!fieldSchema) return null;
+                      const config = fieldConfig?.[fieldName] as
+                        | FieldConfig
+                        | undefined;
                       return (
                         <AutoFormField
                           key={fieldName as string}
                           form={form}
                           name={fieldName as string}
                           schema={fieldSchema}
-                          config={(fieldConfig as any)[fieldName] || {}}
+                          config={config}
                           allConfig={fieldConfig}
                         />
                       );
